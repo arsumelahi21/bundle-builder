@@ -1,5 +1,5 @@
 import { forwardRef, useMemo } from 'react';
-import { useBundle } from '../state/BundleContext';
+import { useBundle } from '../state/useBundle';
 import {
   buildReviewGroups,
   computeTotals,
@@ -25,7 +25,6 @@ export const ReviewPanel = forwardRef<HTMLHeadingElement>(function ReviewPanel(_
   const plan = findPlan(catalog, state.planId);
   const planCategory = catalog.categories.find((c) => c.id === 'plan');
 
-  // Name the color only when it's needed to tell two lines of the same product apart.
   const linesPerProduct = new Map<string, number>();
   for (const g of groups)
     for (const l of g.lines) {

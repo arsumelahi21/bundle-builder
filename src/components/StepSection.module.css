@@ -81,7 +81,6 @@
   line-height: 18px;
 }
 
-/* Desktop shows the count only on the open step; mobile shows it on every step. */
 .countCollapsed {
   display: none;
 }
@@ -92,7 +91,6 @@
   transition: transform 0.2s ease;
 }
 
-/* Slide: animate the panel's row from 0fr to 1fr (its natural height). */
 .panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -153,7 +151,6 @@
   color: #fff;
 }
 
-/* ----- Open step: tinted, rounded container ----- */
 .open {
   background-color: var(--color-panel);
 }

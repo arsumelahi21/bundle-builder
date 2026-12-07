@@ -19,14 +19,14 @@ npm install
 npm run dev          # API on :3001 + Vite on :5173  →  open http://localhost:5173
 ```
 
-| Script                                 | What it does                                                                                                            |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                          | Starts the catalog API (`server/index.mjs`, port 3001) and the Vite dev server (port 5173, proxies `/api`).             |
-| `npm run dev:web`                      | Vite only. The app falls back to the bundled JSON when the API isn't reachable, so this works too.                      |
-| `npm run build`                        | Type-checks (`tsc --noEmit`) and builds to `dist/`.                                                                     |
-| `npm start`                            | Serves the production build **and** the API from one Node process on http://localhost:4173 (run `npm run build` first). |
-| `npm test`                             | Runs the unit + integration tests (Vitest + Testing Library, 28 tests).                                                 |
-| `npm run typecheck` / `npm run format` | TypeScript check / Prettier.                                                                                            |
+| Script                                                  | What it does                                                                                                            |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                           | Starts the catalog API (`server/index.mjs`, port 3001) and the Vite dev server (port 5173, proxies `/api`).             |
+| `npm run dev:web`                                       | Vite only. The app falls back to the bundled JSON when the API isn't reachable, so this works too.                      |
+| `npm run build`                                         | Type-checks (`tsc --noEmit`) and builds to `dist/`.                                                                     |
+| `npm start`                                             | Serves the production build **and** the API from one Node process on http://localhost:4173 (run `npm run build` first). |
+| `npm test`                                              | Runs the unit + integration tests (Vitest + Testing Library, 28 tests).                                                 |
+| `npm run lint` / `npm run typecheck` / `npm run format` | ESLint (TypeScript + React hooks rules, zero warnings) / TypeScript check / Prettier.                                   |
 
 ---
 
@@ -63,7 +63,7 @@ src/
   state/bundleReducer.ts  ← the only place quantities change
   state/sanitize.ts       ← validates any state (seed or localStorage) against the current catalog
   state/persistence.ts    ← versioned localStorage save/load
-  state/BundleContext.tsx ← provider: reducer + save + toast
+  state/BundleProvider.tsx ← provider: reducer + save + toast (hook in state/useBundle.ts)
   hooks/useCatalog.ts     ← fetches /api/catalog, falls back to the bundled JSON
   components/             ← Builder, StepSection, ProductCard, VariantSelector, QuantityStepper, PlanPicker, ReviewPanel, Price, Toast, icons
 ```

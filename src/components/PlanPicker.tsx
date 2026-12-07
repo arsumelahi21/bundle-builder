@@ -12,7 +12,6 @@ interface Props {
   currency: string;
 }
 
-/** Single-choice plan picker. Choosing the selected plan again removes it. */
 export function PlanPicker({ plans, selectedPlanId, onSelect, locale, currency }: Props) {
   return (
     <ul className={styles.list} aria-label="Monitoring plans">

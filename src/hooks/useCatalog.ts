@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Catalog } from '../types';
 import bundledCatalog from '../../data/catalog.json';
 
-type CatalogState = { status: 'loading' } | { status: 'ready'; catalog: Catalog; source: 'api' | 'bundled' };
+type CatalogState = { status: 'loading' } | { status: 'ready'; catalog: Catalog };
 
 const FALLBACK = bundledCatalog as Catalog;
 
@@ -11,11 +11,6 @@ function looksLikeCatalog(value: unknown): value is Catalog {
   return !!v && Array.isArray(v.steps) && Array.isArray(v.products) && Array.isArray(v.plans);
 }
 
-/**
- * Loads the catalog from the small API (`/api/catalog`, see server/index.mjs).
- * If the API isn't running (e.g. a static deploy, or `npm run dev:web` alone),
- * it falls back to the same JSON bundled at build time, so the app always renders.
- */
 export function useCatalog(endpoint = '/api/catalog', timeoutMs = 3000): CatalogState {
   const [state, setState] = useState<CatalogState>({ status: 'loading' });
 
@@ -28,10 +23,10 @@ export function useCatalog(endpoint = '/api/catalog', timeoutMs = 3000): Catalog
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((data: unknown) => {
         if (!looksLikeCatalog(data)) throw new Error('Unexpected catalog shape');
-        if (!cancelled) setState({ status: 'ready', catalog: data, source: 'api' });
+        if (!cancelled) setState({ status: 'ready', catalog: data });
       })
       .catch(() => {
-        if (!cancelled) setState({ status: 'ready', catalog: FALLBACK, source: 'bundled' });
+        if (!cancelled) setState({ status: 'ready', catalog: FALLBACK });
       })
       .finally(() => window.clearTimeout(timer));
 

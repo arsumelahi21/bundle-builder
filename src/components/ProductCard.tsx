@@ -9,7 +9,6 @@ import styles from './ProductCard.module.css';
 
 interface Props {
   product: Product;
-  /** Every line quantity for this product, keyed by variant id (or "" when it has none). */
   quantities: Record<string, number>;
   activeVariantId: string | null;
   onQuantityChange: (key: string, quantity: number) => void;
@@ -33,7 +32,6 @@ export function ProductCard({
     ? (product.variants!.find((v) => v.id === activeVariantId) ?? product.variants![0]!)
     : null;
 
-  // The stepper is bound to the active variant's own count.
   const activeKey = lineKey(product.id, activeVariant?.id);
   const activeQty = quantities[activeVariant?.id ?? ''] ?? 0;
   const totalQty = Object.values(quantities).reduce((a, b) => a + b, 0);

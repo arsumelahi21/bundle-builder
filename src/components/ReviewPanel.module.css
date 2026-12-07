@@ -109,7 +109,6 @@
   text-align: right;
 }
 
-/* ----- Plan ----- */
 .planLine {
   display: flex;
   align-items: flex-start;
@@ -140,12 +139,10 @@
   color: var(--color-primary);
 }
 
-/* ----- Shipping ----- */
 .shipping {
   padding-top: 14px;
 }
 
-/* Shipping has no stepper: keep its price in the price column. */
 .shipping .linePrice {
   grid-column: -2 / -1;
 }
@@ -156,7 +153,6 @@
   color: var(--color-success);
 }
 
-/* ----- Summary ----- */
 .summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -301,7 +297,6 @@
   color: var(--color-primary);
 }
 
-/* ----- Tablet / small laptop: panel sits under the builder, two columns (Frame 1736) ----- */
 @media (min-width: 768px) and (max-width: 1199px) {
   .panel {
     display: grid;
@@ -356,7 +351,6 @@
   }
 }
 
-/* ----- Phones ----- */
 @media (max-width: 767px) {
   .panel {
     border-radius: 0;

@@ -2,7 +2,6 @@
   min-width: 0;
 }
 
-/* The page's h1: visible on phones (per the mobile design), screen-reader only on larger screens. */
 .mobileTitle {
   position: absolute;
   width: 1px;
@@ -19,7 +18,6 @@
   gap: 16px;
 }
 
-/* An odd last card sits centered on its own row, as in the design. */
 .grid > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
   justify-self: center;

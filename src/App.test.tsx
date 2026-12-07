@@ -102,9 +102,9 @@ describe('variant selector', () => {
     expect(qtyIn(flood)).toBe('2');
 
     await user.click(within(flood).getByRole('radio', { name: /^Black/ }));
-    expect(qtyIn(flood)).toBe('0'); // Black's own count
+    expect(qtyIn(flood)).toBe('0');
     const whiteLine = reviewLine('Wyze Cam Floodlight v2')!;
-    expect(qtyIn(whiteLine)).toBe('2'); // White is untouched and still listed
+    expect(qtyIn(whiteLine)).toBe('2');
 
     await user.click(increase(flood));
     const floodLines = within(review())
@@ -114,7 +114,6 @@ describe('variant selector', () => {
       ['White', '2'],
       ['Black', '1'],
     ]);
-    // Still one distinct product in the counter.
     expect(stepHeader(/^Choose your cameras/)).toHaveTextContent('3 selected');
 
     await user.click(within(flood).getByRole('radio', { name: /^White/ }));

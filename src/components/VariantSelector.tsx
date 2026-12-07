@@ -6,15 +6,10 @@ interface Props {
   productName: string;
   variants: Variant[];
   activeVariantId: string;
-  /** Per-variant counts, used only to hint which colors are already in the system. */
   quantities: Record<string, number>;
   onSelect: (variantId: string) => void;
 }
 
-/**
- * Color chips backed by native radio inputs: one tab stop, arrow keys move between
- * colors, and screen readers announce "Color, White, 1 of 3".
- */
 export function VariantSelector({
   productId,
   productName,

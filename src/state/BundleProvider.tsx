@@ -1,35 +1,9 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useReducer,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react';
+import { useCallback, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import type { BundleState, Catalog } from '../types';
-import { createBundleReducer, type BundleAction } from './bundleReducer';
+import { createBundleReducer } from './bundleReducer';
+import { BundleContext, type Toast } from './context';
 import { loadSavedSystem, saveSystem } from './persistence';
 import { sanitizeState } from './sanitize';
-
-export interface Toast {
-  id: number;
-  message: string;
-}
-
-interface BundleContextValue {
-  catalog: Catalog;
-  state: BundleState;
-  dispatch: (action: BundleAction) => void;
-  /** Saves the current configuration to localStorage and shows feedback. */
-  save: () => void;
-  toast: Toast | null;
-  notify: (message: string) => void;
-  dismissToast: () => void;
-}
-
-const BundleContext = createContext<BundleContextValue | null>(null);
 
 function initialState(catalog: Catalog): { state: BundleState; restored: boolean } {
   const saved = loadSavedSystem(catalog);
@@ -53,7 +27,6 @@ export function BundleProvider({ catalog, children }: { catalog: Catalog; childr
   }, []);
   const dismissToast = useCallback(() => setToast(null), []);
 
-  // Read the latest state inside `save` without re-creating the callback every render.
   const stateRef = useRef(state);
   stateRef.current = state;
 
@@ -72,10 +45,4 @@ export function BundleProvider({ catalog, children }: { catalog: Catalog; childr
   );
 
   return <BundleContext.Provider value={value}>{children}</BundleContext.Provider>;
-}
-
-export function useBundle(): BundleContextValue {
-  const ctx = useContext(BundleContext);
-  if (!ctx) throw new Error('useBundle must be used inside <BundleProvider>');
-  return ctx;
 }

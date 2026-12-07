@@ -1,5 +1,5 @@
 import { useCallback, useRef } from 'react';
-import { useBundle } from '../state/BundleContext';
+import { useBundle } from '../state/useBundle';
 import { lineKeysFor, parseLineKey } from '../lib/lineKey';
 import { selectedCountForStep } from '../lib/pricing';
 import { StepSection } from './StepSection';
@@ -7,11 +7,9 @@ import { ProductCard } from './ProductCard';
 import { PlanPicker } from './PlanPicker';
 import styles from './Builder.module.css';
 
-/** Matches --accordion-duration in StepSection.module.css. */
 const ACCORDION_MS = 320;
 
 interface Props {
-  /** Called by the last step's button to bring the review panel into view. */
   onReview: () => void;
 }
 
@@ -33,8 +31,6 @@ export function Builder({ onReview }: Props) {
     dispatch({ type: 'openStep', stepId });
     const header = headerRefs.current[stepId];
     header?.focus({ preventScroll: true });
-    // Let the slide (previous step closing, next one opening) settle before scrolling,
-    // otherwise the scroll target moves while the panels animate.
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     window.setTimeout(
       () => header?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),

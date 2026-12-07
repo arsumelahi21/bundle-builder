@@ -103,7 +103,6 @@
   margin-bottom: 2px;
 }
 
-/* Narrow cards (small phones): stack the image above the content. */
 @container (max-width: 300px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);

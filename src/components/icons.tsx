@@ -1,5 +1,4 @@
 import type { SVGProps } from 'react';
-import type { StepIcon } from '../types';
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -92,14 +91,6 @@ export function KeypadIcon(props: IconProps) {
   );
 }
 
-export const stepIcons: Record<StepIcon, (props: IconProps) => JSX.Element> = {
-  camera: CameraIcon,
-  shield: ShieldIcon,
-  sensor: SensorIcon,
-  keypad: KeypadIcon,
-};
-
-/** Solid triangle used for the accordion state indicator. */
 export function TriangleIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 10 7" fill="currentColor" {...base(props)}>

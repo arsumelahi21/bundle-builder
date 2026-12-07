@@ -1,7 +1,14 @@
 import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
-import type { Step } from '../types';
-import { TriangleIcon, stepIcons } from './icons';
+import type { Step, StepIcon } from '../types';
+import { CameraIcon, KeypadIcon, SensorIcon, ShieldIcon, TriangleIcon } from './icons';
 import styles from './StepSection.module.css';
+
+const stepIcons: Record<StepIcon, typeof CameraIcon> = {
+  camera: CameraIcon,
+  shield: ShieldIcon,
+  sensor: SensorIcon,
+  keypad: KeypadIcon,
+};
 
 interface Props {
   step: Step;
@@ -15,7 +22,6 @@ interface Props {
   children: ReactNode;
 }
 
-/** One accordion step: "STEP X OF N" label, a header button, and the collapsible panel. */
 export const StepSection = forwardRef<HTMLButtonElement, Props>(function StepSection(
   { step, index, stepCount, open, selectedCount, onToggle, nextLabel, onNext, children },
   headerRef,
@@ -25,8 +31,6 @@ export const StepSection = forwardRef<HTMLButtonElement, Props>(function StepSec
   const panelId = `step-${step.id}-panel`;
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Collapsed panels stay mounted so they can slide; `inert` keeps their controls out of
-  // the tab order and away from assistive tech while closed.
   useEffect(() => {
     if (panelRef.current) panelRef.current.inert = !open;
   }, [open]);

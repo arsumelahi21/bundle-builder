@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
-import { useBundle } from '../state/BundleContext';
+import { useBundle } from '../state/useBundle';
 import { CloseIcon } from './icons';
 import styles from './Toast.module.css';
 
 const AUTO_DISMISS_MS = 4500;
 
-/** A polite status message (save confirmation, restore notice, checkout placeholder). */
 export function Toast() {
   const { toast, dismissToast } = useBundle();
 

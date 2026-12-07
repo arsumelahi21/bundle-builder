@@ -6,11 +6,8 @@ interface Props {
   min: number;
   max: number;
   onChange: (next: number) => void;
-  /** Human name of what is being counted, used for accessible labels. */
   itemLabel: string;
-  /** "card" = product card styling; "review" = review-panel styling. */
   appearance?: 'card' | 'review';
-  /** Locked steppers (e.g. a required item) render disabled on both sides. */
   locked?: boolean;
 }
 

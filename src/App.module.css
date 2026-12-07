@@ -9,7 +9,6 @@
   padding: 48px 24px 64px;
 }
 
-/* Tablet & small laptops: review panel moves under the builder (as in Frame 1736). */
 @media (max-width: 1199px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -19,7 +18,6 @@
   }
 }
 
-/* Phones: edge-to-edge, as in the iPhone frame. */
 @media (max-width: 767px) {
   .layout {
     row-gap: 0;

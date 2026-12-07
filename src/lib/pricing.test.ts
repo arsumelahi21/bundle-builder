@@ -16,11 +16,8 @@ const step = (id: string) => catalog.steps.find((s) => s.id === id)!;
 describe('computeTotals', () => {
   it('totals the seeded system: products + first month of plan, free shipping', () => {
     const totals = computeTotals(catalog, seed());
-    // 27.98 + 2×34.98 + 2×29.99 + 0 (hub) + 2×20.98 + 9.99 (plan)
     expect(totals.totalCents).toBe(20987);
-    // 35.98 + 2×39.98 + 59.98 + 29.92 + 41.96 + 12.99
     expect(totals.compareAtTotalCents).toBe(26079);
-    // Same savings figure the design shows.
     expect(totals.savingsCents).toBe(5092);
   });
 
@@ -58,7 +55,7 @@ describe('selectedCountForStep', () => {
   it('counts distinct products, not units or variants', () => {
     const state = seed();
     expect(selectedCountForStep(catalog, state, step('cameras'))).toBe(2);
-    state.quantities['cam-v4:grey'] = 4; // same product, another variant
+    state.quantities['cam-v4:grey'] = 4;
     expect(selectedCountForStep(catalog, state, step('cameras'))).toBe(2);
     expect(selectedCountForStep(catalog, state, step('sensors'))).toBe(2);
     expect(selectedCountForStep(catalog, state, step('protection'))).toBe(1);

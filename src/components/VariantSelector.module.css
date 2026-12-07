@@ -54,7 +54,6 @@
   white-space: nowrap;
 }
 
-/* Small dot-count on inactive chips that already have units in the system. */
 .count {
   position: absolute;
   top: -7px;

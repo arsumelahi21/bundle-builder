@@ -1,5 +1,4 @@
-/// <reference types="vitest" />
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 const API_PORT = Number(process.env.API_PORT ?? 3001);
@@ -9,8 +8,6 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      // The small catalog API (server/index.mjs). If it isn't running, the app
-      // falls back to the bundled JSON, so `npm run dev:web` alone still works.
       '/api': `http://localhost:${API_PORT}`,
     },
   },

@@ -1,10 +1,3 @@
-// Small, dependency-free catalog API.
-//
-//   node server/index.mjs               -> serves GET /api/catalog on :3001 (used by `npm run dev`)
-//   node server/index.mjs --serve-dist  -> also serves the production build from ./dist (`npm start`)
-//
-// The catalog is read from data/catalog.json on every request, so edits show up on reload.
-
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
@@ -35,7 +28,7 @@ function send(res, status, body, headers = {}) {
 async function serveCatalog(res) {
   try {
     const json = await readFile(catalogPath, 'utf8');
-    JSON.parse(json); // fail loudly on a malformed file instead of serving it
+    JSON.parse(json);
     send(res, 200, json, { 'Content-Type': MIME['.json'] });
   } catch (err) {
     console.error('[api] could not read catalog:', err.message);
@@ -44,7 +37,6 @@ async function serveCatalog(res) {
 }
 
 async function serveStatic(pathname, res) {
-  // Resolve inside dist only (no path traversal), fall back to index.html for the SPA.
   const safe = normalize(decodeURIComponent(pathname)).replace(/^([/\\])+/, '');
   let file = join(distDir, safe);
   if (!file.startsWith(distDir + sep) && file !== distDir) return send(res, 403, 'Forbidden');

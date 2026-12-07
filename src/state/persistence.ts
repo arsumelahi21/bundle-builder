@@ -14,12 +14,10 @@ function storage(): Storage | null {
   try {
     return typeof window !== 'undefined' ? window.localStorage : null;
   } catch {
-    // Access can throw (e.g. blocked third-party storage, some private modes).
     return null;
   }
 }
 
-/** Persists the shopper's configuration. Returns false if storage is unavailable or full. */
 export function saveSystem(state: BundleState, now: Date = new Date()): boolean {
   const store = storage();
   if (!store) return false;
@@ -32,10 +30,6 @@ export function saveSystem(state: BundleState, now: Date = new Date()): boolean 
   }
 }
 
-/**
- * Reads a saved configuration back and validates it against the current catalog.
- * Returns null when nothing (usable) was saved.
- */
 export function loadSavedSystem(catalog: Catalog): { state: BundleState; savedAt: string } | null {
   const store = storage();
   if (!store) return null;
@@ -50,13 +44,5 @@ export function loadSavedSystem(catalog: Catalog): { state: BundleState; savedAt
     };
   } catch {
     return null;
-  }
-}
-
-export function clearSavedSystem(): void {
-  try {
-    storage()?.removeItem(STORAGE_KEY);
-  } catch {
-    /* ignore */
   }
 }

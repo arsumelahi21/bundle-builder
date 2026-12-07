@@ -4,12 +4,8 @@ import styles from './Price.module.css';
 interface Props {
   cents: number;
   compareAtCents?: number;
-  /** "card" = red strike + grey price; "review" = grey strike + bold purple price. */
   appearance?: 'card' | 'review';
-  layout?: 'stacked' | 'inline';
-  /** Suffix such as "/mo". */
   suffix?: string;
-  /** Show "FREE" for a zero price. */
   freeLabel?: string;
   locale?: string;
   currency?: string;
@@ -19,7 +15,6 @@ export function Price({
   cents,
   compareAtCents,
   appearance = 'card',
-  layout = 'stacked',
   suffix = '',
   freeLabel = 'FREE',
   locale,
@@ -29,7 +24,7 @@ export function Price({
   const current = cents === 0 && freeLabel ? freeLabel : `${formatCents(cents, locale, currency)}${suffix}`;
 
   return (
-    <div className={`${styles.price} ${styles[appearance]} ${styles[layout]}`}>
+    <div className={`${styles.price} ${styles[appearance]}`}>
       {showCompare && (
         <s className={styles.compare}>
           <span className="visually-hidden">Regular price </span>

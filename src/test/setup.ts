@@ -7,5 +7,4 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-// jsdom doesn't implement these; the app calls them when navigating between steps.
 window.HTMLElement.prototype.scrollIntoView = function scrollIntoView() {};

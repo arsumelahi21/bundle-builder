@@ -5,12 +5,6 @@ import { clampQuantity, findProduct, minQuantity } from '../lib/pricing';
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
-/**
- * Turns any (possibly stale or hand-edited) state into one that is valid for the
- * current catalog: unknown products/variants are dropped, quantities are clamped,
- * required items are present, and every variant product has an active variant.
- * Used for the JSON seed and for anything read back from localStorage.
- */
 export function sanitizeState(catalog: Catalog, raw: unknown): BundleState {
   const input = isRecord(raw) ? raw : {};
 
@@ -42,7 +36,6 @@ export function sanitizeState(catalog: Catalog, raw: unknown): BundleState {
     const valid = product.variants!.find((v) => v.id === wanted);
     activeVariants[product.id] = (valid ?? product.variants![0]!).id;
 
-    // Required products with variants: make sure the active variant meets the minimum.
     const min = minQuantity(product);
     if (min > 0) {
       const total = product.variants!.reduce(
