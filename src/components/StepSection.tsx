@@ -1,4 +1,4 @@
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import type { Step } from '../types';
 import { TriangleIcon, stepIcons } from './icons';
 import styles from './StepSection.module.css';
@@ -23,6 +23,13 @@ export const StepSection = forwardRef<HTMLButtonElement, Props>(function StepSec
   const Icon = stepIcons[step.icon];
   const headerId = `step-${step.id}-header`;
   const panelId = `step-${step.id}-panel`;
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // Collapsed panels stay mounted so they can slide; `inert` keeps their controls out of
+  // the tab order and away from assistive tech while closed.
+  useEffect(() => {
+    if (panelRef.current) panelRef.current.inert = !open;
+  }, [open]);
 
   return (
     <section className={`${styles.step} ${open ? styles.open : ''}`} data-step={step.id}>
@@ -49,17 +56,24 @@ export const StepSection = forwardRef<HTMLButtonElement, Props>(function StepSec
           </span>
         </button>
       </h2>
-      <div id={panelId} role="region" aria-labelledby={headerId} hidden={!open} className={styles.panel}>
-        {open && (
-          <>
+      <div
+        ref={panelRef}
+        id={panelId}
+        role="region"
+        aria-labelledby={headerId}
+        aria-hidden={!open}
+        className={styles.panel}
+      >
+        <div className={styles.panelInner}>
+          <div className={styles.panelContent}>
             {children}
             <div className={styles.footer}>
               <button type="button" className={styles.next} onClick={onNext}>
                 {nextLabel}
               </button>
             </div>
-          </>
-        )}
+          </div>
+        </div>
       </div>
     </section>
   );

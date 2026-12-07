@@ -7,6 +7,9 @@ import { ProductCard } from './ProductCard';
 import { PlanPicker } from './PlanPicker';
 import styles from './Builder.module.css';
 
+/** Matches --accordion-duration in StepSection.module.css. */
+const ACCORDION_MS = 320;
+
 interface Props {
   /** Called by the last step's button to bring the review panel into view. */
   onReview: () => void;
@@ -28,12 +31,15 @@ export function Builder({ onReview }: Props) {
 
   const goTo = (stepId: string) => {
     dispatch({ type: 'openStep', stepId });
-    // Wait for the panel to render, then bring the newly opened step's header into view.
-    requestAnimationFrame(() => {
-      const header = headerRefs.current[stepId];
-      header?.focus({ preventScroll: true });
-      header?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    const header = headerRefs.current[stepId];
+    header?.focus({ preventScroll: true });
+    // Let the slide (previous step closing, next one opening) settle before scrolling,
+    // otherwise the scroll target moves while the panels animate.
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.setTimeout(
+      () => header?.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+      reduceMotion ? 0 : ACCORDION_MS,
+    );
   };
 
   return (
