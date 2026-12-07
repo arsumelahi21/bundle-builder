@@ -1,0 +1,103 @@
+/* Design tokens sampled from the Figma frames. */
+:root {
+  --color-primary: #4e2fd2;
+  --color-primary-hover: #3f22bd;
+  --color-primary-pressed: #351ba3;
+  --color-selected-border: #836de0;
+  --color-variant-active: #4cbba8;
+  --color-variant-active-bg: #f6fefc;
+  --color-success: #0aa288;
+  --color-sale: #d8392b;
+  --color-link: #0000ee;
+
+  --color-text: #0b0d10;
+  --color-text-strong: #1f1f1f;
+  --color-text-body: #575757;
+  --color-text-label: #484848;
+  --color-text-muted: #6f7882;
+  --color-text-faint: #a8b2bd;
+
+  --color-surface: #ffffff;
+  --color-panel: #edf4ff;
+  --color-divider: #ced6de;
+  --color-rule: #5f6166;
+  --color-chip-border: #d9dde2;
+  --color-stepper-bg: #eef1f4;
+  --color-stepper-icon: #525963;
+  --color-stepper-disabled: #ced6de;
+
+  --font-sans: 'Figtree', 'Gilroy', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --focus-ring: 0 0 0 2px #fff, 0 0 0 4px var(--color-primary);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

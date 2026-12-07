@@ -1,0 +1,51 @@
+.price {
+  display: flex;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.stacked {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.inline {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.compare {
+  text-decoration-thickness: 1px;
+}
+
+/* Card: red strike-through above a grey regular-weight price. */
+.card .compare {
+  color: var(--color-sale);
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.card .current {
+  color: var(--color-text-body);
+  font-size: 17px;
+  line-height: 20px;
+}
+
+/* Review: grey strike-through above a bold purple price. */
+.review .compare {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.review .current {
+  color: var(--color-primary);
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.review.inline {
+  gap: 10px;
+}

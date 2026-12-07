@@ -1,0 +1,403 @@
+.panel {
+  padding: 15px 28px 28px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-panel);
+}
+
+.eyebrow {
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-label);
+  margin-left: -6px;
+}
+
+.title {
+  margin-top: 18px;
+  font-size: 24px;
+  line-height: 29px;
+  font-weight: 500;
+  color: var(--color-text-strong);
+  outline: none;
+}
+
+.subtitle {
+  margin-top: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.03em;
+  color: var(--color-text-body);
+}
+
+.empty {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 14px;
+  color: var(--color-text-body);
+}
+
+.group {
+  padding: 14px 0 9px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.groupLabel {
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.labelMobile {
+  display: none;
+}
+
+.lines {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto 52px;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.name {
+  font-size: 14px;
+  line-height: 16px;
+  color: var(--color-text);
+}
+
+.variant {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.linePrice {
+  display: flex;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* ----- Plan ----- */
+.planLine {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 2px;
+}
+
+.planName {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 1px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.planLogo {
+  width: 21px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.planTier {
+  margin-left: 2px;
+  color: var(--color-primary);
+}
+
+/* ----- Shipping ----- */
+.shipping {
+  padding-top: 14px;
+}
+
+/* Shipping has no stepper: keep its price in the price column. */
+.shipping .linePrice {
+  grid-column: -2 / -1;
+}
+
+.truck {
+  width: 24px;
+  height: 20px;
+  color: var(--color-success);
+}
+
+/* ----- Summary ----- */
+.summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'guarantee totals'
+    'savings savings'
+    'checkout checkout'
+    'save save';
+  align-items: center;
+  margin-top: 12px;
+}
+
+.guarantee {
+  grid-area: guarantee;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.guaranteeBadge {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.guaranteeCopy {
+  display: none;
+}
+
+.guaranteeTitle {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-strong);
+}
+
+.guaranteeBody {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 17px;
+  letter-spacing: 0.02em;
+  color: var(--color-text-body);
+}
+
+.totals {
+  grid-area: totals;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.financing {
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 12px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.totalRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 8px;
+}
+
+.totalCompare {
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--color-text-muted);
+  text-decoration-thickness: 1px;
+}
+
+.total {
+  font-size: 25px;
+  line-height: 30px;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: lining-nums;
+}
+
+.savings {
+  grid-area: savings;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--color-success);
+}
+
+.checkout {
+  grid-area: checkout;
+  width: 100%;
+  height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.checkout:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.checkout:active:not(:disabled) {
+  background: var(--color-primary-pressed);
+}
+
+.checkout:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.saveLink {
+  grid-area: save;
+  justify-self: center;
+  margin-top: 8px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--color-text-body);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.saveLink:hover {
+  color: var(--color-primary);
+}
+
+/* ----- Tablet / small laptop: panel sits under the builder, two columns (Frame 1736) ----- */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    column-gap: 32px;
+    padding: 24px 32px 28px;
+  }
+
+  .summary {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'guarantee guarantee'
+      'financing total'
+      'savings savings'
+      'checkout checkout'
+      'save save';
+    align-content: start;
+    margin-top: 40px;
+  }
+
+  .guaranteeCopy {
+    display: block;
+  }
+
+  .totals {
+    display: contents;
+  }
+
+  .financing {
+    grid-area: financing;
+    justify-self: start;
+    margin-top: 16px;
+  }
+
+  .totalRow {
+    grid-area: total;
+    margin-top: 16px;
+  }
+
+  .savings {
+    margin-top: 8px;
+  }
+
+  .linePrice > div {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .line {
+    grid-template-columns: 40px minmax(0, 1fr) auto 116px;
+  }
+}
+
+/* ----- Phones ----- */
+@media (max-width: 767px) {
+  .panel {
+    border-radius: 0;
+    padding: 20px 16px 28px;
+  }
+
+  .labelDesktop {
+    display: none;
+  }
+
+  .labelMobile {
+    display: inline;
+  }
+
+  .eyebrow {
+    margin-left: 0;
+    font-size: 10px;
+  }
+
+  .title {
+    margin-top: 14px;
+  }
+
+  .line {
+    column-gap: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .line {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+
+  .line .linePrice {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+
+  .guaranteeBadge {
+    width: 64px;
+    height: 64px;
+  }
+}

@@ -1,0 +1,84 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  color: var(--color-stepper-icon);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+  position: relative;
+}
+
+/* Keep the visual 20px square but give touch users a 40px target. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: -10px -6px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 10px;
+  height: 10px;
+}
+
+.value {
+  min-width: 28px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+/* Product card stepper: tinted buttons, outlined when disabled. */
+.card .button {
+  background: var(--color-stepper-bg);
+}
+
+.card .button:not(:disabled):hover {
+  background: #e1e6ec;
+  color: var(--color-text);
+}
+
+.card .button:disabled {
+  background: var(--color-surface);
+  border-color: var(--color-stepper-disabled);
+  color: var(--color-stepper-disabled);
+}
+
+/* Review panel stepper: white buttons on the blue panel, grey + outlined when locked. */
+.review .value {
+  min-width: 32px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.review .button {
+  background: var(--color-surface);
+}
+
+.review .button:not(:disabled):hover {
+  background: #dfe7f5;
+  color: var(--color-text);
+}
+
+.review .button:disabled {
+  background: #e8ecf0;
+  border-color: #c4cbd3;
+  color: #7d858f;
+}

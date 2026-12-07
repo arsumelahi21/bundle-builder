@@ -1,0 +1,49 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 770px) 400px;
+  justify-content: center;
+  align-items: start;
+  column-gap: 30px;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+/* Tablet & small laptops: review panel moves under the builder (as in Frame 1736). */
+@media (max-width: 1199px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
+    max-width: 1000px;
+    padding-top: 32px;
+  }
+}
+
+/* Phones: edge-to-edge, as in the iPhone frame. */
+@media (max-width: 767px) {
+  .layout {
+    row-gap: 0;
+    padding: 0;
+  }
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-panel);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

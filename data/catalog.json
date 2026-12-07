@@ -1,0 +1,206 @@
+{
+  "currency": "USD",
+  "locale": "en-US",
+  "steps": [
+    { "id": "cameras", "title": "Choose your cameras", "icon": "camera", "kind": "products" },
+    { "id": "plan", "title": "Choose your plan", "icon": "shield", "kind": "plans" },
+    { "id": "sensors", "title": "Choose your sensors", "icon": "sensor", "kind": "products" },
+    { "id": "protection", "title": "Add extra protection", "icon": "keypad", "kind": "products" }
+  ],
+  "categories": [
+    { "id": "cameras", "label": "Cameras" },
+    { "id": "sensors", "label": "Sensors" },
+    { "id": "accessories", "label": "Accessories" },
+    { "id": "plan", "label": "Plan", "mobileLabel": "Home monitoring plan" }
+  ],
+  "products": [
+    {
+      "id": "cam-v4",
+      "stepId": "cameras",
+      "categoryId": "cameras",
+      "name": "Wyze Cam v4",
+      "description": "The clearest Wyze Cam ever made.",
+      "learnMoreUrl": "#learn-more-cam-v4",
+      "image": "/images/cam-v4.png",
+      "badge": "Save 22%",
+      "price": 27.98,
+      "compareAtPrice": 35.98,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/chip-cam-v4-white.png",
+          "image": "/images/cam-v4.png"
+        },
+        { "id": "grey", "label": "Grey", "swatch": "/images/chip-cam-v4-grey.png" },
+        { "id": "black", "label": "Black", "swatch": "/images/chip-cam-v4-black.png" }
+      ]
+    },
+    {
+      "id": "cam-pan-v3",
+      "stepId": "cameras",
+      "categoryId": "cameras",
+      "name": "Wyze Cam Pan v3",
+      "description": "360° pan and 180° tilt security camera.",
+      "learnMoreUrl": "#learn-more-cam-pan-v3",
+      "image": "/images/cam-pan-v3.png",
+      "badge": "Save 12%",
+      "price": 34.98,
+      "compareAtPrice": 39.98,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/chip-cam-pan-v3-white.png",
+          "image": "/images/cam-pan-v3.png"
+        },
+        { "id": "black", "label": "Black", "swatch": "/images/chip-cam-pan-v3-black.png" }
+      ]
+    },
+    {
+      "id": "floodlight-v2",
+      "stepId": "cameras",
+      "categoryId": "cameras",
+      "name": "Wyze Cam Floodlight v2",
+      "description": "2K floodlight camera with a 160° wide-angle view for your garage.",
+      "learnMoreUrl": "#learn-more-floodlight-v2",
+      "image": "/images/floodlight-v2.png",
+      "badge": "Save 22%",
+      "price": 69.98,
+      "compareAtPrice": 89.98,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/chip-floodlight-v2-white.png",
+          "image": "/images/floodlight-v2.png"
+        },
+        { "id": "black", "label": "Black", "swatch": "/images/chip-floodlight-v2-black.png" }
+      ]
+    },
+    {
+      "id": "duo-doorbell",
+      "stepId": "cameras",
+      "categoryId": "cameras",
+      "name": "Wyze Duo Cam Doorbell",
+      "description": "Two cameras. Two views. Double the porch protection.",
+      "learnMoreUrl": "#learn-more-duo-doorbell",
+      "image": "/images/duo-doorbell.png",
+      "price": 69.98,
+      "maxQuantity": 10
+    },
+    {
+      "id": "battery-cam-pro",
+      "stepId": "cameras",
+      "categoryId": "cameras",
+      "name": "Wyze Battery Cam Pro",
+      "description": "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
+      "learnMoreUrl": "#learn-more-battery-cam-pro",
+      "image": "/images/battery-cam-pro.png",
+      "price": 89.98,
+      "maxQuantity": 10,
+      "variants": [
+        {
+          "id": "white",
+          "label": "White",
+          "swatch": "/images/chip-battery-cam-pro-white.png",
+          "image": "/images/battery-cam-pro.png"
+        },
+        { "id": "black", "label": "Black", "swatch": "/images/chip-battery-cam-pro-black.png" }
+      ]
+    },
+    {
+      "id": "sense-motion",
+      "stepId": "sensors",
+      "categoryId": "sensors",
+      "name": "Wyze Sense Motion Sensor",
+      "description": "Know when someone's home. Trigger alerts, lights, and cameras with motion.",
+      "learnMoreUrl": "#learn-more-sense-motion",
+      "image": "/images/sense-motion.png",
+      "price": 29.99,
+      "maxQuantity": 10
+    },
+    {
+      "id": "sense-hub",
+      "stepId": "sensors",
+      "categoryId": "sensors",
+      "name": "Wyze Sense Hub",
+      "description": "Connects your Wyze Sense sensors to the app. Required for sensors.",
+      "learnMoreUrl": "#learn-more-sense-hub",
+      "image": "/images/sense-hub.png",
+      "badge": "Required",
+      "price": 0,
+      "compareAtPrice": 29.92,
+      "required": true,
+      "minQuantity": 1,
+      "maxQuantity": 1
+    },
+    {
+      "id": "microsd-256",
+      "stepId": "protection",
+      "categoryId": "accessories",
+      "name": "Wyze MicroSD Card (256GB)",
+      "description": "Continuous local recording, even when your Wi-Fi is down.",
+      "learnMoreUrl": "#learn-more-microsd",
+      "image": "/images/microsd-256.png",
+      "price": 20.98,
+      "maxQuantity": 10
+    }
+  ],
+  "plans": [
+    {
+      "id": "cam-unlimited",
+      "brand": "Cam",
+      "tier": "Unlimited",
+      "description": "Unlimited cameras, smart AI detections, and 24/7 emergency response.",
+      "badge": "Most popular",
+      "price": 9.99,
+      "compareAtPrice": 12.99,
+      "interval": "mo"
+    },
+    {
+      "id": "cam-plus",
+      "brand": "Cam",
+      "tier": "Plus",
+      "description": "Person, package, vehicle, and pet detection for a single camera.",
+      "price": 2.99,
+      "compareAtPrice": 3.99,
+      "interval": "mo"
+    }
+  ],
+  "shipping": {
+    "label": "Fast Shipping",
+    "price": 0,
+    "compareAtPrice": 5.99
+  },
+  "guarantee": {
+    "image": "/images/guarantee-badge.png",
+    "alt": "100% Wyze satisfaction guarantee — try worry-free for 30 days",
+    "title": "30-day hassle-free returns",
+    "body": "If you're not totally in love with the product, we will refund you 100%."
+  },
+  "financing": {
+    "months": 12,
+    "apr": 0.36
+  },
+  "initialState": {
+    "openStepId": "cameras",
+    "quantities": {
+      "cam-v4:white": 1,
+      "cam-pan-v3:white": 2,
+      "sense-motion": 2,
+      "sense-hub": 1,
+      "microsd-256": 2
+    },
+    "activeVariants": {
+      "cam-v4": "white",
+      "cam-pan-v3": "white",
+      "floodlight-v2": "white",
+      "battery-cam-pro": "white"
+    },
+    "planId": "cam-unlimited"
+  }
+}

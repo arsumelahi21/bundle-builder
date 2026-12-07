@@ -1,0 +1,56 @@
+.builder {
+  min-width: 0;
+}
+
+/* The page's h1: visible on phones (per the mobile design), screen-reader only on larger screens. */
+.mobileTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* An odd last card sits centered on its own row, as in the design. */
+.grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 8px);
+}
+
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .grid > :last-child:nth-child(odd) {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobileTitle {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    padding: 24px 16px 14px;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text);
+  }
+}
